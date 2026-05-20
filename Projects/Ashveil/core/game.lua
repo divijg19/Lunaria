@@ -167,7 +167,7 @@ function Game:new()
 					x = px,
 					y = py,
 
-					type = "pillar",
+					type = "obelisk",
 				})
 			end
 
@@ -224,11 +224,27 @@ function Game:new()
 						)
 				end
 
+				local prop_type = "pillar"
+
+				if room.type == "crypt" then
+					prop_type = "sarcophagus"
+
+				elseif room.type == "ruin" then
+					if love.math.random() < 0.5 then
+						prop_type = "rubble"
+					else
+						prop_type = "pillar"
+					end
+
+				elseif room.type == "arena" then
+					prop_type = "obelisk"
+				end
+
 				table.insert(obj.props, {
 					x = px,
 					y = py,
 
-					type = "pillar",
+					type = prop_type,
 				})
 			end
 		end
