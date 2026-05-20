@@ -140,17 +140,61 @@ function M.draw(state)
 					item.y
 				)
 
-			if item.prop.type == "pillar" then
-				love.graphics.rectangle(
-					"fill",
+		if item.prop.type == "pillar" then
+			love.graphics.rectangle(
+				"fill",
 
-					sx - 6,
-					sy - 18,
+				sx - 6,
+				sy - 18,
 
-					12,
-					24
-				)
-			end
+				12,
+				24
+			)
+
+		elseif item.prop.type == "altar" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 10,
+				sy - 10,
+
+				20,
+				20
+			)
+
+		elseif item.prop.type == "sarcophagus" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 8,
+				sy - 14,
+
+				16,
+				28
+			)
+
+		elseif item.prop.type == "rubble" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 10,
+				sy - 6,
+
+				20,
+				12
+			)
+
+		elseif item.prop.type == "obelisk" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 4,
+				sy - 24,
+
+				8,
+				32
+			)
+		end
 
 		elseif item.type == "enemy" then
 			local sx, sy =
