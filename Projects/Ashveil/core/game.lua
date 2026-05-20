@@ -9,7 +9,7 @@ local ai = require("systems.ai")
 local Game = {}
 
 function Game:new()
-	local map, rooms = Map.create(40, 40)
+	local map, rooms = Map.create(80, 80)
 
 	local spawn = rooms[1].center
 
@@ -91,6 +91,15 @@ function Game:new()
 			local cx = room.center.x
 			local cy = room.center.y
 
+			-- central altar
+			table.insert(obj.props, {
+				x = cx,
+				y = cy,
+
+				type = "altar",
+			})
+
+			-- surrounding pillars
 			local positions = {
 				{cx - 2, cy - 2},
 				{cx + 2, cy - 2},
