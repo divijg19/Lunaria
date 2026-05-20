@@ -194,6 +194,81 @@ function M.draw(state)
 				8,
 				32
 			)
+
+		elseif item.prop.type == "seal" then
+			love.graphics.circle(
+				"line",
+
+				sx,
+				sy,
+
+				10
+			)
+
+		elseif item.prop.type == "remains" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 6,
+				sy - 4,
+
+				12,
+				8
+			)
+
+		elseif item.prop.type == "brazier" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 4,
+				sy - 12,
+
+				8,
+				12
+			)
+
+		elseif item.prop.type == "statue" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 8,
+				sy - 24,
+
+				16,
+				36
+			)
+
+		elseif item.prop.type == "broken_column" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 8,
+				sy - 10,
+
+				16,
+				12
+			)
+
+		elseif item.prop.type == "tomb" then
+			love.graphics.rectangle(
+				"fill",
+
+				sx - 12,
+				sy - 16,
+
+				24,
+				32
+			)
+
+		elseif item.prop.type == "glyph" then
+			love.graphics.circle(
+				"fill",
+
+				sx,
+				sy,
+
+				4
+			)
 		end
 
 		elseif item.type == "enemy" then

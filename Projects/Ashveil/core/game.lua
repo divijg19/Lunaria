@@ -99,6 +99,13 @@ function Game:new()
 				type = "altar",
 			})
 
+			table.insert(obj.props, {
+				x = cx,
+				y = cy + 2,
+
+				type = "seal",
+			})
+
 			-- surrounding pillars
 			local positions = {
 				{cx - 2, cy - 2},
@@ -125,6 +132,13 @@ function Game:new()
 				local edge = love.math.random(4)
 
 				local px, py
+
+				table.insert(obj.props, {
+					x = room.center.x,
+					y = room.center.y,
+
+					type = "seal",
+				})
 
 				if edge == 1 then
 					px =
@@ -227,25 +241,53 @@ function Game:new()
 				local prop_type = "pillar"
 
 				if room.type == "crypt" then
-					prop_type = "sarcophagus"
+					local crypt_props = {
+						"sarcophagus",
+						"sarcophagus",
+						"remains",
+						"tomb",
+					}
+
+					prop_type =
+						crypt_props[
+							love.math.random(#crypt_props)
+						]
 
 				elseif room.type == "ruin" then
-					if love.math.random() < 0.5 then
-						prop_type = "rubble"
-					else
-						prop_type = "pillar"
-					end
+					local ruin_props = {
+						"rubble",
+						"broken_column",
+						"pillar",
+						"remains",
+					}
+
+					prop_type =
+						ruin_props[
+							love.math.random(#ruin_props)
+						]
 
 				elseif room.type == "arena" then
-					prop_type = "obelisk"
+					local arena_props = {
+						"obelisk",
+						"seal",
+					}
+
+					prop_type =
+						arena_props[
+							love.math.random(#arena_props)
+						]
+
+				elseif room.type == "hall" then
+					local hall_props = {
+						"pillar",
+						"brazier",
+					}
+
+					prop_type =
+						hall_props[
+							love.math.random(#hall_props)
+						]
 				end
-
-				table.insert(obj.props, {
-					x = px,
-					y = py,
-
-					type = prop_type,
-				})
 			end
 		end
 	end
