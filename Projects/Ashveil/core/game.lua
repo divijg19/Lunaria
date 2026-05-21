@@ -2,6 +2,7 @@ local Map = require("core.map")
 local State = require("core.state")
 local Camera = require("core.camera")
 
+local Compositions = require("world.compositions")
 local movement = require("systems.movement")
 local combat_system = require("systems.combat")
 local ai = require("systems.ai")
