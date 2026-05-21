@@ -1,6 +1,6 @@
 local Map = require("core.map")
-local State = require("core.state")
-local Camera = require("core.camera")
+local State = require("Engine.state.state")
+local Camera = require("Engine.camera.camera")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
