@@ -53,243 +53,41 @@ function Game:new()
 	end
 
 	-- ========================================
-	-- Environmental Prop Placement
+	-- Environmental Composition
 	-- ========================================
 
 	for i = 2, #rooms do
 		local room = rooms[i]
 
-		local prop_count = 0
-
-		-- archetype density rules
-		if room.type == "quiet" then
-			prop_count = 0
-
-		elseif room.type == "hall" then
-			prop_count = 0
-
-		elseif room.type == "shrine" then
-			prop_count = 4
+		if room.type == "shrine" then
+			Compositions.shrine(
+				room,
+				obj.props
+			)
 
 		elseif room.type == "crypt" then
-			prop_count =
-				love.math.random(6, 10)
+			Compositions.crypt(
+				room,
+				obj.props
+			)
+
+		elseif room.type == "arena" then
+			Compositions.arena(
+				room,
+				obj.props
+			)
 
 		elseif room.type == "ruin" then
-			prop_count =
-				love.math.random(3, 7)
+			Compositions.ruin(
+				room,
+				obj.props
+			)
 
-		elseif room.type == "arena" then
-			prop_count =
-				love.math.random(0, 1)
-		end
-
-		-- ====================================
-		-- Shrine Layout
-		-- ====================================
-
-		if room.type == "shrine" then
-			local cx = room.center.x
-			local cy = room.center.y
-
-			-- central altar
-			table.insert(obj.props, {
-				x = cx,
-				y = cy,
-
-				type = "altar",
-			})
-
-			table.insert(obj.props, {
-				x = cx,
-				y = cy + 2,
-
-				type = "seal",
-			})
-
-			-- surrounding pillars
-			local positions = {
-				{cx - 2, cy - 2},
-				{cx + 2, cy - 2},
-				{cx - 2, cy + 2},
-				{cx + 2, cy + 2},
-			}
-
-			for _, pos in ipairs(positions) do
-				table.insert(obj.props, {
-					x = pos[1],
-					y = pos[2],
-
-					type = "pillar",
-				})
-			end
-
-		-- ====================================
-		-- Arena Layout
-		-- ====================================
-
-		elseif room.type == "arena" then
-			for _ = 1, prop_count do
-				local edge = love.math.random(4)
-
-				local px, py
-
-				table.insert(obj.props, {
-					x = room.center.x,
-					y = room.center.y,
-
-					type = "seal",
-				})
-
-				if edge == 1 then
-					px =
-						love.math.random(
-							room.x,
-							room.x + room.w - 1
-						)
-
-					py = room.y
-
-				elseif edge == 2 then
-					px =
-						love.math.random(
-							room.x,
-							room.x + room.w - 1
-						)
-
-					py = room.y + room.h - 1
-
-				elseif edge == 3 then
-					px = room.x
-
-					py =
-						love.math.random(
-							room.y,
-							room.y + room.h - 1
-						)
-
-				else
-					px = room.x + room.w - 1
-
-					py =
-						love.math.random(
-							room.y,
-							room.y + room.h - 1
-						)
-				end
-
-				table.insert(obj.props, {
-					x = px,
-					y = py,
-
-					type = "obelisk",
-				})
-			end
-
-		-- ====================================
-		-- Generic Layouts
-		-- ====================================
-
-		else
-			for _ = 1, prop_count do
-				local px
-				local py
-
-				-- fragmented ruin placement
-				if room.type == "ruin" then
-					if love.math.random() < 0.5 then
-						px =
-							love.math.random(
-								room.x,
-								room.x + math.floor(room.w / 2)
-							)
-					else
-						px =
-							love.math.random(
-								room.x + math.floor(room.w / 2),
-								room.x + room.w - 1
-							)
-					end
-
-					if love.math.random() < 0.5 then
-						py =
-							love.math.random(
-								room.y,
-								room.y + math.floor(room.h / 2)
-							)
-					else
-						py =
-							love.math.random(
-								room.y + math.floor(room.h / 2),
-								room.y + room.h - 1
-							)
-					end
-
-				else
-					px =
-						love.math.random(
-							room.x + 1,
-							room.x + room.w - 2
-						)
-
-					py =
-						love.math.random(
-							room.y + 1,
-							room.y + room.h - 2
-						)
-				end
-
-				local prop_type = "pillar"
-
-				if room.type == "crypt" then
-					local crypt_props = {
-						"sarcophagus",
-						"sarcophagus",
-						"remains",
-						"tomb",
-					}
-
-					prop_type =
-						crypt_props[
-							love.math.random(#crypt_props)
-						]
-
-				elseif room.type == "ruin" then
-					local ruin_props = {
-						"rubble",
-						"broken_column",
-						"pillar",
-						"remains",
-					}
-
-					prop_type =
-						ruin_props[
-							love.math.random(#ruin_props)
-						]
-
-				elseif room.type == "arena" then
-					local arena_props = {
-						"obelisk",
-						"seal",
-					}
-
-					prop_type =
-						arena_props[
-							love.math.random(#arena_props)
-						]
-
-				elseif room.type == "hall" then
-					local hall_props = {
-						"pillar",
-						"brazier",
-					}
-
-					prop_type =
-						hall_props[
-							love.math.random(#hall_props)
-						]
-				end
-			end
+		elseif room.type == "hall" then
+			Compositions.hall(
+				room,
+				obj.props
+			)
 		end
 	end
 
