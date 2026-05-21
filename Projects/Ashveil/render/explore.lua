@@ -1,7 +1,7 @@
-local M = {}
+local Iso =
+	require("Engine.render.isometric")
 
-local TILE_WIDTH = 64
-local TILE_HEIGHT = 32
+local M = {}
 
 local function get_screen_center()
 	local w = love.graphics.getWidth()
@@ -15,18 +15,12 @@ end
 -- Helpers
 -- ========================================
 
-local function iso_to_screen(x, y)
-	local sx = (x - y) * (TILE_WIDTH / 2)
-	local sy = (x + y) * (TILE_HEIGHT / 2)
-
-	return sx, sy
-end
-
 local function world_to_camera(state, x, y)
-	local sx, sy = iso_to_screen(x, y)
+	local sx, sy =
+		Iso.to_screen(x, y)
 
 	local cam_sx, cam_sy =
-		iso_to_screen(
+		Iso.to_screen(
 			state.camera.x,
 			state.camera.y
 		)
@@ -44,9 +38,9 @@ local function draw_floor(state, x, y)
 	love.graphics.polygon(
 		"line",
 		sx, sy,
-		sx + TILE_WIDTH / 2, sy + TILE_HEIGHT / 2,
-		sx, sy + TILE_HEIGHT,
-		sx - TILE_WIDTH / 2, sy + TILE_HEIGHT / 2
+		sx + Iso.TILE_WIDTH / 2, sy + Iso.TILE_HEIGHT / 2,
+		sx, sy + Iso.TILE_HEIGHT,
+		sx - Iso.TILE_WIDTH / 2, sy + Iso.TILE_HEIGHT / 2
 	)
 end
 
@@ -56,9 +50,9 @@ local function draw_wall(state, x, y)
 	love.graphics.polygon(
 		"fill",
 		sx, sy,
-		sx + TILE_WIDTH / 2, sy + TILE_HEIGHT / 2,
-		sx, sy + TILE_HEIGHT,
-		sx - TILE_WIDTH / 2, sy + TILE_HEIGHT / 2
+		sx + Iso.TILE_WIDTH / 2, sy + Iso.TILE_HEIGHT / 2,
+		sx, sy + Iso.TILE_HEIGHT,
+		sx - Iso.TILE_WIDTH / 2, sy + Iso.TILE_HEIGHT / 2
 	)
 end
 
