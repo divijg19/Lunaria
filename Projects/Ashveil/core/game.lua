@@ -1,7 +1,7 @@
 local Map = require("core.map")
-local State = require("Engine.state.state")
 local Camera = require("Engine.camera.camera")
 local Transition = require("Engine.runtime.transition")
+local SceneManager = require("Engine.runtime.scene_manager")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
@@ -29,7 +29,7 @@ function Game:new()
 
 		props = {},
 
-		state = State:new("explore"),
+		scene = SceneManager:new("explore"),
 
 		camera = Camera:new(),
 
@@ -105,11 +105,11 @@ function Game:update(action)
 
 	self.log = ""
 
-	if self.state:is("explore") then
+	if self.scene:is("explore") then
 		self:update_explore(action)
-	elseif self.state:is("transition") then
+	elseif self.scene:is("transition") then
 		self:update_transition()
-	elseif self.state:is("combat") then
+	elseif self.scene:is("combat") then
 		self:update_combat(action)
 	end
 
@@ -173,7 +173,7 @@ end
 -- =========================
 
 function Game:start_combat(enemy)
-	self.state:set("transition")
+	self.scene:set("transition")
 
 	self.transition:start({
 		enemy = enemy,
@@ -189,7 +189,7 @@ function Game:update_transition()
 		)
 
 	if finished then
-		self.state:set("combat")
+		self.scene:set("combat")
 
 		self.combat = {
 			enemy =
@@ -203,7 +203,7 @@ function Game:update_transition()
 		}
 
 		self.log =
-			"The battle begins."
+			"The battle begins!"
 	end
 end
 
@@ -253,7 +253,7 @@ function Game:exit_combat(player_won)
 
 	self.combat = nil
 
-	self.state:set("explore")
+	self.scene:set("explore")
 end
 
 -- =========================
@@ -291,7 +291,7 @@ function Game:get_draw_data()
 
 		log = self.log,
 
-		state = self.state,
+		scene = self.scene,
 
 		is_game_over = self.is_game_over,
 	}

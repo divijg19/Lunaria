@@ -15,15 +15,15 @@ function love.update(dt)
 
 	local action = nil
 
-	if game.state:is("explore") then
+	if game.scene:is("explore") then
 		action = explore_input.get_action(key)
 
-	elseif game.state:is("combat") then
+	elseif game.scene:is("combat") then
 		action = combat_input.get_action(key)
 	end
 
 	-- transitions update continuously
-	if game.state:is("transition") then
+	if game.scene:is("transition") then
 		game:update(nil)
 		return
 	end
