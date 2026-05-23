@@ -5,13 +5,13 @@ local transition = require("render.transition")
 local M = {}
 
 function M.draw(state)
-	if state.state:is("explore") then
+	if state.scene:is("explore") then
 		explore.draw(state)
 
-	elseif state.state:is("combat") then
+	elseif state.scene:is("combat") then
 		combat.draw(state)
 
-	elseif state.state:is("transition") then
+	elseif state.scene:is("transition") then
 		explore.draw(state)
 		transition.draw(state)
 	end
