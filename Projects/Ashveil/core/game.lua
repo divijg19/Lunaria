@@ -203,7 +203,7 @@ function Game:update_transition()
 		}
 
 		self.log =
-			"The battle begins."
+			"The battle begins!"
 	end
 end
 
