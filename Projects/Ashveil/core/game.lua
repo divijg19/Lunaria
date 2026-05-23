@@ -1,6 +1,7 @@
 local Map = require("core.map")
 local State = require("Engine.state.state")
 local Camera = require("Engine.camera.camera")
+local Transition = require("Engine.runtime.transition")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
@@ -34,7 +35,7 @@ function Game:new()
 
 		combat = nil,
 
-		transition = nil,
+		transition = Transition:new(0.6),
 
 		log = "Welcome to Ashveil.",
 
@@ -174,42 +175,35 @@ end
 function Game:start_combat(enemy)
 	self.state:set("transition")
 
-	self.transition = {
-		timer = 0,
-		duration = 0.6,
-
-		alpha = 0,
-
+	self.transition:start({
 		enemy = enemy,
-	}
+	})
 
 	self.log = "A Veil stirs..."
 end
 
 function Game:update_transition()
-	local t = self.transition
+	local finished =
+		self.transition:update(
+			1 / 60
+		)
 
-	if not t then
-		return
-	end
-
-	t.timer = t.timer + (1 / 60)
-
-	t.alpha = math.min(t.timer / t.duration, 1)
-
-	if t.timer >= t.duration then
-		self.transition = nil
-
+	if finished then
 		self.state:set("combat")
 
 		self.combat = {
-			enemy = t.enemy,
+			enemy =
+				self.transition.data.enemy,
 
-			player_hp = self.player.hp,
-			enemy_hp = t.enemy.hp,
+			player_hp =
+				self.player.hp,
+
+			enemy_hp =
+				self.transition.data.enemy.hp,
 		}
 
-		self.log = "The battle begins."
+		self.log =
+			"The battle begins."
 	end
 end
 
