@@ -3,6 +3,7 @@ local Camera = require("Engine.camera.camera")
 local Transition = require("Engine.runtime.transition")
 local SceneManager = require("Engine.runtime.scene_manager")
 local Encounter = require("Engine.runtime.encounter")
+local WorldTick = require("Engine.runtime.world_tick")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
@@ -152,21 +153,10 @@ function Game:player_turn(action)
 end
 
 function Game:world_turn()
-	for i = #self.enemies, 1, -1 do
-		local e = self.enemies[i]
-
-		if e.hp <= 0 then
-			table.remove(self.enemies, i)
-		else
-			local before_hp = self.player.hp
-
-			ai.enemy_turn(self, e)
-
-			if self.player.hp < before_hp then
-				self.log = "Enemy hit you."
-			end
-		end
-	end
+	WorldTick.update(
+		self,
+		ai
+	)
 end
 
 -- =========================
