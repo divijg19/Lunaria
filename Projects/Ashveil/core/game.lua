@@ -2,6 +2,7 @@ local Map = require("core.map")
 local Camera = require("Engine.camera.camera")
 local Transition = require("Engine.runtime.transition")
 local SceneManager = require("Engine.runtime.scene_manager")
+local Encounter = require("Engine.runtime.encounter")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
@@ -191,16 +192,11 @@ function Game:update_transition()
 	if finished then
 		self.scene:set("combat")
 
-		self.combat = {
-			enemy =
-				self.transition.data.enemy,
-
-			player_hp =
-				self.player.hp,
-
-			enemy_hp =
-				self.transition.data.enemy.hp,
-		}
+		self.combat =
+			Encounter.start(
+				self.player,
+				self.transition.data.enemy
+			)
 
 		self.log =
 			"The battle begins!"
@@ -245,11 +241,11 @@ end
 function Game:exit_combat(player_won)
 	local c = self.combat
 
-	if player_won then
-		c.enemy.hp = 0
-	end
-
-	self.player.hp = c.player_hp
+	Encounter.finish(
+		c,
+		self.player,
+		player_won
+	)
 
 	self.combat = nil
 
