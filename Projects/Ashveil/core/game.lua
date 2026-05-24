@@ -4,6 +4,7 @@ local Transition = require("Engine.runtime.transition")
 local SceneManager = require("Engine.runtime.scene_manager")
 local Encounter = require("Engine.runtime.encounter")
 local WorldTick = require("Engine.runtime.world_tick")
+local Entities = require("Engine.runtime.entities")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
@@ -48,11 +49,10 @@ function Game:new()
 	for i = 2, #rooms do
 		local room = rooms[i]
 
-		table.insert(obj.enemies, {
-			x = room.center.x,
-			y = room.center.y,
-			hp = 3,
-		})
+		Entities.spawn_enemy(
+			obj.enemies,
+			room
+		)
 	end
 
 	-- ========================================
@@ -247,13 +247,11 @@ end
 -- =========================
 
 function Game:get_enemy_at(x, y)
-	for _, e in ipairs(self.enemies) do
-		if e.x == x and e.y == y then
-			return e
-		end
-	end
-
-	return nil
+	return Entities.get_at(
+		self.enemies,
+		x,
+		y
+	)
 end
 
 -- =========================
