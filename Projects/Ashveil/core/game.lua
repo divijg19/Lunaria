@@ -5,6 +5,7 @@ local SceneManager = require("Engine.runtime.scene_manager")
 local Encounter = require("Engine.runtime.encounter")
 local WorldTick = require("Engine.runtime.world_tick")
 local Entities = require("Engine.runtime.entities")
+local Props = require("Engine.runtime.props")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
@@ -63,33 +64,43 @@ function Game:new()
 		local room = rooms[i]
 
 		if room.type == "shrine" then
-			Compositions.shrine(
-				room,
-				obj.props
+			local items = Compositions.shrine(room)
+
+			Props.add_many(
+				obj.props,
+				items
 			)
 
 		elseif room.type == "crypt" then
-			Compositions.crypt(
-				room,
-				obj.props
+			local items = Compositions.crypt(room)
+
+			Props.add_many(
+				obj.props,
+				items
 			)
 
 		elseif room.type == "arena" then
-			Compositions.arena(
-				room,
-				obj.props
+			local items = Compositions.arena(room)
+
+			Props.add_many(
+				obj.props,
+				items
 			)
 
 		elseif room.type == "ruin" then
-			Compositions.ruin(
-				room,
-				obj.props
+			local items = Compositions.ruin(room)
+
+			Props.add_many(
+				obj.props,
+				items
 			)
 
 		elseif room.type == "hall" then
-			Compositions.hall(
-				room,
-				obj.props
+			local items = Compositions.hall(room)
+
+			Props.add_many(
+				obj.props,
+				items
 			)
 		end
 	end

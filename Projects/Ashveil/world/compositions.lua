@@ -17,7 +17,9 @@ end
 -- Shrine
 -- ========================================
 
-function M.shrine(room, props)
+function M.shrine(room)
+	local props = {}
+
 	local cx = room.center.x
 	local cy = room.center.y
 
@@ -59,13 +61,17 @@ function M.shrine(room, props)
 			"pillar"
 		)
 	end
+
+	return props
 end
 
 -- ========================================
 -- Crypt
 -- ========================================
 
-function M.crypt(room, props)
+function M.crypt(room)
+	local props = {}
+
 	local start_x = room.x + 1
 	local end_x = room.x + room.w - 2
 
@@ -93,13 +99,17 @@ function M.crypt(room, props)
 			"tomb"
 		)
 	end
+
+	return props
 end
 
 -- ========================================
 -- Arena
 -- ========================================
 
-function M.arena(room, props)
+function M.arena(room)
+	local props = {}
+
 	local cx = room.center.x
 	local cy = room.center.y
 
@@ -137,13 +147,17 @@ function M.arena(room, props)
 			"obelisk"
 		)
 	end
+
+	return props
 end
 
 -- ========================================
 -- Ruin
 -- ========================================
 
-function M.ruin(room, props)
+function M.ruin(room)
+	local props = {}
+
 	local count =
 		love.math.random(5, 10)
 
@@ -178,13 +192,17 @@ function M.ruin(room, props)
 			"statue"
 		)
 	end
+
+	return props
 end
 
 -- ========================================
 -- Hall
 -- ========================================
 
-function M.hall(room, props)
+function M.hall(room)
+	local props = {}
+
 	local horizontal =
 		room.w > room.h
 
@@ -213,6 +231,8 @@ function M.hall(room, props)
 			)
 		end
 	end
+
+	return props
 end
 
 return M
