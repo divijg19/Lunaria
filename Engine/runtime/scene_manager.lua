@@ -19,4 +19,8 @@ function M:is(scene)
 	return self.current == scene
 end
 
+function M:get()
+	return self.current
+end
+
 return M

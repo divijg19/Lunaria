@@ -5,11 +5,12 @@ local SceneManager = require("Engine.runtime.scene_manager")
 local Encounter = require("Engine.runtime.encounter")
 local WorldTick = require("Engine.runtime.world_tick")
 local Entities = require("Engine.runtime.entities")
-local Props = require("Engine.runtime.props")
+
+local Environment = require("Engine.runtime.environment")
+local SceneLoop = require("Engine.runtime.scene_loop")
 
 local Compositions = require("world.compositions")
 local movement = require("systems.movement")
-local combat_system = require("systems.combat")
 local ai = require("systems.ai")
 
 local Game = {}
@@ -46,64 +47,11 @@ function Game:new()
 		is_game_over = false,
 	}
 
-	-- place enemies in random rooms
-	for i = 2, #rooms do
-		local room = rooms[i]
-
-		Entities.spawn_enemy(
-			obj.enemies,
-			room
-		)
-	end
-
-	-- ========================================
-	-- Environmental Composition
-	-- ========================================
-
-	for i = 2, #rooms do
-		local room = rooms[i]
-
-		if room.type == "shrine" then
-			local items = Compositions.shrine(room)
-
-			Props.add_many(
-				obj.props,
-				items
-			)
-
-		elseif room.type == "crypt" then
-			local items = Compositions.crypt(room)
-
-			Props.add_many(
-				obj.props,
-				items
-			)
-
-		elseif room.type == "arena" then
-			local items = Compositions.arena(room)
-
-			Props.add_many(
-				obj.props,
-				items
-			)
-
-		elseif room.type == "ruin" then
-			local items = Compositions.ruin(room)
-
-			Props.add_many(
-				obj.props,
-				items
-			)
-
-		elseif room.type == "hall" then
-			local items = Compositions.hall(room)
-
-			Props.add_many(
-				obj.props,
-				items
-			)
-		end
-	end
+	Environment.populate(
+		obj,
+		rooms,
+		Compositions
+	)
 
 	setmetatable(obj, self)
 	self.__index = self
@@ -118,13 +66,10 @@ function Game:update(action)
 
 	self.log = ""
 
-	if self.scene:is("explore") then
-		self:update_explore(action)
-	elseif self.scene:is("transition") then
-		self:update_transition()
-	elseif self.scene:is("combat") then
-		self:update_combat(action)
-	end
+	SceneLoop.update(
+		self,
+		action
+	)
 
 	if self.player.hp <= 0 then
 		self.is_game_over = true
